@@ -132,9 +132,6 @@ namespace OpenMeteorWPF
                     url += "16";
                     break;
 
-                default:
-                    url+="7";
-                    break;
             }
 
             szeleroseges = await SzelerosegesService.GetSzeleroseges(url);
