@@ -17,7 +17,7 @@ namespace OpenMeteorWPF.Services
             {
                 Hetnapos data = await client.GetFromJsonAsync<Hetnapos>(url);
                 return data;
-            }
+            }UI
 
 
             catch (OperationCanceledException ex)

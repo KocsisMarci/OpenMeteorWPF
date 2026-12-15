@@ -83,5 +83,31 @@ namespace OpenMeteorWPF
         {
             getHo();
         }
+
+
+
+        private void keres(object sender, RoutedEventArgs e) {
+            //azért csináltam új url változót, hogy az órai munkát ne piszkáljam meg.
+            string url = "";
+
+            int adott = napszam.SelectedIndex;
+
+            switch (adott) {
+                case 1:
+                    break;
+
+                case 4:
+                    break;
+
+                case 7:
+                    break;
+
+                case 14:
+                    break;
+
+                case 16:
+                    break;
+            }
+        }
     } 
 }
