@@ -89,7 +89,7 @@ namespace OpenMeteorWPF
 
 
 
-        private async Task keres(object sender, RoutedEventArgs e) {
+        private async void keres(object sender, RoutedEventArgs e) {
             //azért csináltam új url változót, hogy az órai munkát ne piszkáljam meg.
 
             int adott = napszam.SelectedIndex;
@@ -130,7 +130,7 @@ namespace OpenMeteorWPF
                     break;
             }
 
-            szeleroseges = await SzelerosegesService.GetSzeleroseges(url);
+            szeleroseges = await SzelerosegesService.GetSzeleroseges("https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,wind_speed_10m&forecast_days=14");
 
             MessageBox.Show(szeleroseges.ToString());
           

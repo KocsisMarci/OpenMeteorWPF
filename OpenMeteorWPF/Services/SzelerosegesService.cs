@@ -12,9 +12,9 @@ namespace OpenMeteorWPF.Services
 
         public static HttpClient client = new HttpClient();
 
-        public static async Task<Szeleroseges> GetSzeleroseges(String Url) {
+        public static async Task<Szeleroseges> GetSzeleroseges(String url) {
             try {
-                Szeleroseges data = await client.GetFromJsonAsync<Szeleroseges>(Url);
+                Szeleroseges data = await client.GetFromJsonAsync<Szeleroseges>(url);
                 return data;
             }
 

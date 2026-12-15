@@ -8,10 +8,10 @@ namespace OpenMeteorWPF.Models
     {
         public Hourly2 hourly2 { get; set; }
 
-        public Szeleroseges(Hourly2 givenHourly)
+        public Szeleroseges(Hourly2 hourly2)  //sokáig givenHourly volt a neve, és emiatt hibát kaptam
         {
 
-            this.hourly = givenHourly;
+            this.hourly2 = hourly2;
         }
 
 
@@ -23,10 +23,11 @@ namespace OpenMeteorWPF.Models
         public List<string> time { get; set; }
         public List<double> temperature_2m { get; set; }
 
-        public List<double> windSpeed { get; set; }
+        public List<double> wind_speed_10m { get; set; } 
+		//Sokáig hibára futott, mert nem a hourly windspeedet pipáltam be hanem a currentet
 
-         
-    }
+
+	}
 
 
 
