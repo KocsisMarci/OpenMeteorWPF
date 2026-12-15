@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace OpenMeteorWPF
+namespace OpenMeteorWPF.Models
 {
     public class Hetnapos
     {
@@ -19,6 +19,7 @@ namespace OpenMeteorWPF
     public class Hourly {
         public List<string>  time { get; set; }
         public List<double> temperature_2m { get; set; }
-            
+        
+        public List<double> precipitation { get; set; }
        };
 }
