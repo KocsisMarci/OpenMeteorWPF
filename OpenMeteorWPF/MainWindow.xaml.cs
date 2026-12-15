@@ -94,18 +94,18 @@ namespace OpenMeteorWPF
 
             int adott = napszam.SelectedIndex;
 
-            string latitude = "48,1033";
+            string latitude = "48.1033"; //Pontos vesszőt kellett volna használnom
 
-            string longitude = "20,7781";
+            string longitude = "20.7781"; //Pontos vesszőt kellett volna használnom
 
-            if (lat.Text != "" && longi.Text != "") {
+			if (lat.Text != "" && longi.Text != "") {
                 latitude = lat.Text;
                 longitude = longi.Text;
             }
 
             //Ha valamelyik üres, akkor alapértelmezetten Miskolcról kérdezek le adatokat.
 
-            string url = $"https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude={longitude}&hourly=temperature_2m&forecast_days=";
+            string url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&hourly=temperature_2m,wind_speed_10m&forecast_days=";
 
             //Igazából rájöttem arra, hogyha csak a napok számát váltjuk akkor csak az egyenlőség jel után van változás
             switch (adott) {
@@ -128,13 +128,20 @@ namespace OpenMeteorWPF
                 case 4:
                     url += "16";
                     break;
+
+                default:
+                    url+="7";
+                    break;
             }
 
-            szeleroseges = await SzelerosegesService.GetSzeleroseges("https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,wind_speed_10m&forecast_days=14");
+            MessageBox.Show(url);
+            szeleroseges = await SzelerosegesService.GetSzeleroseges(url);
 
-            MessageBox.Show(szeleroseges.ToString());
-          
+			MessageBox.Show(szeleroseges.ToString());
 
-        }
+
+
+
+		}
     } 
 }
