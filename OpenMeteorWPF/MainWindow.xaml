@@ -16,7 +16,7 @@
             <WrapPanel VerticalAlignment="Top">
                 <ComboBox x:Name="nap" Height="20" Width="100" Margin="5"></ComboBox>
                 <ComboBox x:Name="ora" Height="20" Width="100" Margin="5"></ComboBox>
-                <Label Content="Hőmérséklet" VerticalAlignment="Center" FontSize="30"></Label>
+                <Label x:Name="fok" Content="Hőmérséklet" VerticalAlignment="Center" FontSize="30"></Label>
 
             </WrapPanel>
         </GroupBox>
