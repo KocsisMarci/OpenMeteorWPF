@@ -12,6 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using OpenMeteorWPF.Services;
+using System.ComponentModel.DataAnnotations;
 namespace OpenMeteorWPF
 {
     /// <summary>
@@ -20,6 +21,8 @@ namespace OpenMeteorWPF
     public partial class MainWindow : Window
     {
         Hetnapos hetnapos = null;
+
+        Szeleroseges szeleroseges = null;
         HttpClient client=new HttpClient();
         string hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,snowfall,precipitation";
         public MainWindow()
@@ -86,28 +89,52 @@ namespace OpenMeteorWPF
 
 
 
-        private void keres(object sender, RoutedEventArgs e) {
+        private async Task keres(object sender, RoutedEventArgs e) {
             //azért csináltam új url változót, hogy az órai munkát ne piszkáljam meg.
-            string url = "";
 
             int adott = napszam.SelectedIndex;
 
+            string latitude = "48,1033";
+
+            string longitude = "20,7781";
+
+            if (lat.Text != "" && longi.Text != "") {
+                latitude = lat.Text;
+                longitude = longi.Text;
+            }
+
+            //Ha valamelyik üres, akkor alapértelmezetten Miskolcról kérdezek le adatokat.
+
+            string url = $"https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude={longitude}&hourly=temperature_2m&forecast_days=";
+
+            //Igazából rájöttem arra, hogyha csak a napok számát váltjuk akkor csak az egyenlőség jel után van változás
             switch (adott) {
+                case 0:
+                    url += "1";
+                    break;
+
                 case 1:
+                    url += "4";
+                    break;
+
+                case 2:
+                    url += "7";
+                    break;
+
+                case 3:
+                    url += "14";
                     break;
 
                 case 4:
-                    break;
-
-                case 7:
-                    break;
-
-                case 14:
-                    break;
-
-                case 16:
+                    url += "16";
                     break;
             }
+
+            szeleroseges = await SzelerosegesService.GetSzeleroseges(url);
+
+            MessageBox.Show(szeleroseges.ToString());
+          
+
         }
     } 
 }

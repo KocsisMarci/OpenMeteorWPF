@@ -6,7 +6,7 @@ namespace OpenMeteorWPF.Models
 {
     public class Szeleroseges
     {
-        public Hourly2 hourly { get; set; }
+        public Hourly2 hourly2 { get; set; }
 
         public Szeleroseges(Hourly2 givenHourly)
         {

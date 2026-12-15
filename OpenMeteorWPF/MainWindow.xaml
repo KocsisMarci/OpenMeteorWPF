@@ -33,12 +33,14 @@
 					<ComboBoxItem Content="14"></ComboBoxItem>
 					<ComboBoxItem Content="16"></ComboBoxItem>
 				</ComboBox>
-				<Label Content="Minimum hőmérséklet"></Label>
-				<TextBox x:Name="min" Width="100" Height="30"></TextBox>
-				<Label Content="Maximum hőmérséklet"></Label>
-				<TextBox x:Name="max" Width="100" Height="30"></TextBox>
+				<Label Content="Szélességi fok"></Label>
+				<TextBox x:Name="lat" Width="100" Height="30"></TextBox>
+				<Label Content="Hosszúsági fok"></Label>
+				<TextBox x:Name="longi" Width="100" Height="30"></TextBox>
 
 				<Button Content="Keresés" Width="100" Height="30" Margin="0 15 0 0" Click="keres"></Button>
+
+				<Label Content="Időpnt"></Label>
 			</StackPanel>
 		</GroupBox>
     </Grid>
