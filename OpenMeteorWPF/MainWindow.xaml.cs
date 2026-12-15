@@ -55,7 +55,7 @@ namespace OpenMeteorWPF
 
 
 
-            MessageBox.Show("Hajnali hő:" + hetnapos.hourly.temperature_2m[0].ToString());
+            //MessageBox.Show("Hajnali hő:" + hetnapos.hourly.temperature_2m[0].ToString());
         }
 
         private void getHo()
@@ -92,11 +92,14 @@ namespace OpenMeteorWPF
         private async void keres(object sender, RoutedEventArgs e) {
             //azért csináltam új url változót, hogy az órai munkát ne piszkáljam meg.
 
+            List<string> megfeleloek = new List<string> { };
+
+
             int adott = napszam.SelectedIndex;
 
-            string latitude = "48.1033"; //Pontos vesszőt kellett volna használnom
+            string latitude = "48.1033"; //Pontos vesszőt kellett volna használnom, amúgy ez kiszedhető lehetne, mert ezt adtam végül default Textnek  a lat-nak
 
-            string longitude = "20.7781"; //Pontos vesszőt kellett volna használnom
+            string longitude = "20.7781"; //Pontos vesszőt kellett volna használnom, amúgy ez kiszedhető lehetne, mert ezt adtam végül default Textnek  a longi-nak
 
 			if (lat.Text != "" && longi.Text != "") {
                 latitude = lat.Text;
@@ -134,12 +137,53 @@ namespace OpenMeteorWPF
                     break;
             }
 
-            MessageBox.Show(url);
             szeleroseges = await SzelerosegesService.GetSzeleroseges(url);
 
-			MessageBox.Show(szeleroseges.ToString());
 
 
+            int mennyi = 0;
+
+			List<string> megfeleloTimeok = new List<string> { };
+
+            int index = 0;
+			foreach (var elem in szeleroseges.hourly.time) {
+                mennyi++;
+
+                string idopont = elem.Split('T')[1];
+
+                string oraResze = idopont.Split(':')[0];
+
+
+                List<string> adottak = new List<string> {"04","05","06","07","08","09","010"};
+
+               
+                if (adottak.Contains(oraResze))
+                {
+
+                    string homerseklet = szeleroseges.hourly.temperature_2m[index].ToString();
+                    string szeleroseg = szeleroseges.hourly.wind_speed_10m[index].ToString();
+
+                    string ido = elem.Split('T')[0] + " " + elem.Split('T')[1];
+
+                    string teljesCsapat = "Dátum: " + ido + " hőmérséklet: " + homerseklet + " °C szélerőség: " + szeleroseg + " km/h";
+					megfeleloTimeok.Add(teljesCsapat);
+
+					//MessageBox.Show("Tartalmazza");
+				}
+				else
+                {
+                    //MessageBox.Show("Nem tartalmazza");
+                }
+
+                //MessageBox.Show(megfeleloNapok.Count.ToString());
+                //MessageBox.Show(megfeleloIdok.Count.ToString());
+
+                index++;
+            }
+
+			idok.ItemsSource = megfeleloTimeok.Distinct().ToList();
+
+            idok.Items.Refresh();
 
 
 		}

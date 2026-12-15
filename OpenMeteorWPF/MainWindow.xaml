@@ -8,10 +8,9 @@
         Title="Időjárás előrejelzés" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="300"></ColumnDefinition>
 			<ColumnDefinition Width="*"></ColumnDefinition>
 
-			<ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
         <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="100">
@@ -34,13 +33,15 @@
 					<ComboBoxItem Content="16"></ComboBoxItem>
 				</ComboBox>
 				<Label Content="Szélességi fok"></Label>
-				<TextBox x:Name="lat" Width="100" Height="30"></TextBox>
+				<TextBox x:Name="lat" Text="48.1033" Width="100" Height="30"></TextBox>
 				<Label Content="Hosszúsági fok"></Label>
-				<TextBox x:Name="longi" Width="100" Height="30"></TextBox>
+				<TextBox x:Name="longi" Text="20.7781" Width="100" Height="30"></TextBox>
 
 				<Button Content="Keresés" Width="100" Height="30" Margin="0 15 0 0" Click="keres"></Button>
 
-				<Label Content="Időpnt"></Label>
+
+				<ComboBox x:Name="idok" Width="200" Height="100"></ComboBox>
+
 			</StackPanel>
 		</GroupBox>
     </Grid>

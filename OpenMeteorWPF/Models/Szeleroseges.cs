@@ -6,12 +6,12 @@ namespace OpenMeteorWPF.Models
 {
     public class Szeleroseges
     {
-        public Hourly2 hourly2 { get; set; }
+        public Hourly2 hourly { get; set; }
 
-        public Szeleroseges(Hourly2 hourly2)  //sokáig givenHourly volt a neve, és emiatt hibát kaptam
+        public Szeleroseges(Hourly2 hourly)  //sokáig givenHourly volt a neve, és emiatt hibát kaptam
         {
 
-            this.hourly2 = hourly2;
+            this.hourly = hourly;
         }
 
 
